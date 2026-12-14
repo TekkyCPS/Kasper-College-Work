@@ -6,7 +6,7 @@
 
 ## Evidence
 
-I've added my wireframes and Lighthouse screenshots to an evidence folder. I only have 2 lighthouse problems and fixes as I could find a third after running all of the pages and I did not want to artifically create one.
+I've added my wireframes and Lighthouse screenshots to an evidence folder. I only have 2 lighthouse problems and fixes as I couldn't find a third after running all of the pages and I did not want to artifically create one.
 
 ## AI Transparency Statement
 
