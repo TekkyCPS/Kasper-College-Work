@@ -1,0 +1,41 @@
+@page
+@model KasperCollege.Web.Pages.StaffDirectoryModel
+@{
+    ViewData["Title"] = "Staff Directory | Kasper College";
+    ViewData["Nav"] = "Staff";
+    ViewData["Description"] = "Directory of Kasper College staff with their roles and contact details.";
+}
+
+<section class="page-hero" aria-labelledby="page-title">
+  <img class="page-hero__image focus-low" src="/images/facade-pattern-960.webp" srcset="/images/facade-pattern-480.webp 480w, /images/facade-pattern-960.webp 960w" sizes="100vw" width="960" height="1280" alt="" loading="lazy" decoding="async">
+  <div class="container page-hero__content">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/">Home</a></li><li><a href="/staff.html">Staff</a></li><li aria-current="page">Directory</li></ol></nav>
+    <h1 id="page-title">Staff Directory</h1>
+    <p>Key contacts across Kasper College, loaded from the college database</p>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="dir-title">
+  <div class="container">
+    <h2 id="dir-title">Staff Directory &amp; Key Contacts</h2>
+    <div class="table-wrap" role="region" aria-labelledby="dir-title" tabindex="0">
+      <table>
+        <caption class="visually-hidden">Staff directory and key contacts</caption>
+        <thead>
+          <tr><th scope="col">Department / Role</th><th scope="col">Lead Contact</th><th scope="col">Email</th><th scope="col">Ext</th></tr>
+        </thead>
+        <tbody>
+          @foreach (var s in Model.Staff)
+          {
+            <tr>
+              <th scope="row">@s.Department</th>
+              <td>@s.LeadContact</td>
+              <td><a href="mailto:@s.Email">@s.Email</a></td>
+              <td>@s.Extension</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

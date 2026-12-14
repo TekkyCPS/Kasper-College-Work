@@ -1,0 +1,44 @@
+[
+  {
+    "Department": "Principal & CEO",
+    "LeadContact": "Dr. Marcus Vance",
+    "Email": "principal@kaspercollege.ac.uk",
+    "Extension": "2001"
+  },
+  {
+    "Department": "Dean of Computing",
+    "LeadContact": "Prof. Aris Thorne",
+    "Email": "a.thorne@kaspercollege.ac.uk",
+    "Extension": "2100"
+  },
+  {
+    "Department": "Dean of Art & Design",
+    "LeadContact": "Prof. Claire Montgomery",
+    "Email": "c.montgomery@kaspercollege.ac.uk",
+    "Extension": "2150"
+  },
+  {
+    "Department": "Academic Registry",
+    "LeadContact": "Registry Services",
+    "Email": "registry@kaspercollege.ac.uk",
+    "Extension": "2240"
+  },
+  {
+    "Department": "IT Helpdesk (Staff)",
+    "LeadContact": "IT Support Team",
+    "Email": "ithelpdesk@kaspercollege.ac.uk",
+    "Extension": "2222"
+  },
+  {
+    "Department": "Human Resources",
+    "LeadContact": "HR Advisory Hub",
+    "Email": "hr@kaspercollege.ac.uk",
+    "Extension": "2280"
+  },
+  {
+    "Department": "Estates & Facilities",
+    "LeadContact": "Helpdesk Estates",
+    "Email": "estates@kaspercollege.ac.uk",
+    "Extension": "2300"
+  }
+]

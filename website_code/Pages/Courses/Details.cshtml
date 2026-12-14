@@ -1,0 +1,46 @@
+@page
+@model KasperCollege.Web.Pages.Courses.DetailsModel
+@{
+    ViewData["Title"] = Model.Course.Title + " | Kasper College";
+    ViewData["Nav"] = "Courses";
+    ViewData["Description"] = Model.Course.Summary;
+}
+
+<section class="section">
+  <div class="container prose">
+    <p><a href="/Courses">&larr; Back to all courses</a></p>
+    <ul class="badge-row">
+      <li class="badge">@Model.Course.Level</li>
+      <li class="badge">@Model.Course.Subject</li>
+      @if (Model.Course.HasFoundationYear)
+      {
+        <li class="badge badge--gold">Foundation year</li>
+      }
+      @if (Model.Course.NoLongerRecruiting)
+      {
+        <li class="badge badge--coral">No longer recruiting</li>
+      }
+      else
+      {
+        <li class="badge badge--green">Recruiting</li>
+      }
+    </ul>
+    <h1>@Model.Course.Title</h1>
+    <p class="lead">@Model.Course.Summary</p>
+    <dl class="contact-list">
+      <div><dt>Award</dt><dd>@Model.Course.AwardName</dd></div>
+      @if (!string.IsNullOrEmpty(Model.Course.UcasCode))
+      {
+        <div><dt>UCAS code</dt><dd>@Model.Course.UcasCode</dd></div>
+      }
+      @if (!string.IsNullOrEmpty(Model.Course.UcasPoints))
+      {
+        <div><dt>UCAS points</dt><dd>@Model.Course.UcasPoints</dd></div>
+      }
+      <div><dt>Year of entry</dt><dd>@Model.Course.YearOfEntry</dd></div>
+      <div><dt>Mode of attendance</dt><dd>@Model.Course.ModeOfAttendance</dd></div>
+      <div><dt>Study length</dt><dd>@Model.Course.StudyLength</dd></div>
+    </dl>
+    <p><a class="btn btn--cta" href="/Contact">Ask about this course</a></p>
+  </div>
+</section>

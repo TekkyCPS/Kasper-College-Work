@@ -1,0 +1,135 @@
+@page
+@model KasperCollege.Web.Pages.ContactModel
+@{
+    ViewData["Title"] = "Contact and How to Find Us | Kasper College";
+    ViewData["Nav"] = "Contact";
+    ViewData["Description"] = "Contact Kasper College in Sheffield: address, travel by train, tram and car, and an enquiry form for admissions, student support, business and the library.";
+
+    var topics = new[]
+    {
+        ("admissions", "Admissions & Student Recruitment"),
+        ("students", "Student Support"),
+        ("business", "Business & Enterprise"),
+        ("library", "Library & Learning Resource Centre"),
+        ("general", "General enquiry")
+    };
+
+    string Err(string key) =>
+        ViewData.ModelState.TryGetValue(key, out var entry) && entry.Errors.Count > 0
+            ? entry.Errors[0].ErrorMessage
+            : "";
+}
+
+<section class="page-hero" aria-labelledby="page-title">
+  <img class="page-hero__image focus-mid" src="/images/street-alley-960.webp" srcset="/images/street-alley-1600.webp 1600w, /images/street-alley-480.webp 480w, /images/street-alley-960.webp 960w" sizes="100vw" width="960" height="1280" alt="" loading="lazy" decoding="async">
+  <div class="container page-hero__content">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/">Home</a></li><li aria-current="page">Contact</li></ol></nav>
+    <h1 id="page-title">How to Find Us &amp; Contact Details</h1>
+    <p>Kasper College is located in central Sheffield, conveniently accessible by train, tram, bus, bicycle, and car.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="contact-title">
+  <div class="container split split--sidebar">
+    <div>
+      <h2 id="contact-title">Send us an enquiry</h2>
+      <p class="prose">Fields marked <span class="required" aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+      <form class="form" id="enquiry-form" method="post" novalidate>
+        <div class="field">
+          <label for="name">Full name <span class="required" aria-hidden="true">*</span></label>
+          <input type="text" id="name" name="Input.Name" value="@Model.Input.Name" autocomplete="name" placeholder="e.g. Alex Morgan" aria-describedby="name-error" aria-invalid="@(Err("Input.Name") != "" ? "true" : null)" required>
+          <p class="error-message" id="name-error">@Err("Input.Name")</p>
+        </div>
+        <div class="field">
+          <label for="email">Email address <span class="required" aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="Input.Email" value="@Model.Input.Email" autocomplete="email" placeholder="name@@example.com" aria-describedby="email-hint email-error" aria-invalid="@(Err("Input.Email") != "" ? "true" : null)" required>
+          <p class="hint" id="email-hint">We will only use this to reply to your enquiry.</p>
+          <p class="error-message" id="email-error">@Err("Input.Email")</p>
+        </div>
+        <div class="field">
+          <label for="topic">What is your enquiry about? <span class="required" aria-hidden="true">*</span></label>
+          <select id="topic" name="Input.Topic" aria-describedby="topic-error" aria-invalid="@(Err("Input.Topic") != "" ? "true" : null)" required>
+            <option value="">Choose a topic</option>
+            @foreach (var (value, text) in topics)
+            {
+              <option value="@value" selected="@(Model.Input.Topic == value)">@text</option>
+            }
+          </select>
+          <p class="error-message" id="topic-error">@Err("Input.Topic")</p>
+        </div>
+        <div class="field">
+          <label for="message">Your message <span class="required" aria-hidden="true">*</span></label>
+          <textarea id="message" name="Input.Message" placeholder="How can we help?" aria-describedby="message-error" aria-invalid="@(Err("Input.Message") != "" ? "true" : null)" required>@Model.Input.Message</textarea>
+          <p class="error-message" id="message-error">@Err("Input.Message")</p>
+        </div>
+        <div class="field">
+          <div class="check">
+            <input type="checkbox" id="consent" name="Input.Consent" value="true" checked="@Model.Input.Consent" aria-describedby="consent-error" aria-invalid="@(Err("Input.Consent") != "" ? "true" : null)" required>
+            <label for="consent">I agree that Kasper College may contact me about this enquiry. <span class="required" aria-hidden="true">*</span></label>
+          </div>
+          <p class="error-message" id="consent-error">@Err("Input.Consent")</p>
+        </div>
+        <div class="form-status @(Model.Message is null ? "" : "form-status--success")" id="form-status" role="status" aria-live="polite">@Model.Message</div>
+        <div><button class="btn btn--cta" type="submit">Send enquiry</button></div>
+      </form>
+    </div>
+
+    <aside aria-labelledby="details-title">
+      <div class="card">
+        <h2 id="details-title">Contact details</h2>
+        <p><strong>Campus Location:</strong> Kasper College is located in central Sheffield, conveniently accessible by train, tram, bus, bicycle, and car.</p>
+        <dl class="contact-list">
+          <div><dt>Campus Postal Address</dt><dd><address>Kasper College, Main Street, Sheffield, SC4 2BB, United Kingdom</address></dd></div>
+          <div><dt>General Inquiries Switchboard</dt><dd>Tel: <a href="tel:+4413212340235">(01321) 2340 235</a></dd></div>
+          <div><dt>Admissions &amp; Student Recruitment</dt><dd>Tel: <a href="tel:+4413212340240">(01321) 2340 240</a></dd></div>
+          <div><dt>Fax</dt><dd>(01321) 2340 236</dd></div>
+          <div><dt>General Email</dt><dd><a href="mailto:info@@kaspercollege.ac.uk">info@@kaspercollege.ac.uk</a></dd></div>
+          <div><dt>Admissions Email</dt><dd><a href="mailto:admissions@@kaspercollege.ac.uk">admissions@@kaspercollege.ac.uk</a></dd></div>
+          <div><dt>Business &amp; Enterprise Email</dt><dd><a href="mailto:business@@kaspercollege.ac.uk">business@@kaspercollege.ac.uk</a></dd></div>
+          <div><dt>Student Support Desk Email</dt><dd><a href="mailto:studentsupport@@kaspercollege.ac.uk">studentsupport@@kaspercollege.ac.uk</a></dd></div>
+        </dl>
+        <p>More contacts: <a href="/student-life.html#student-contacts">students</a>, <a href="/library.html">library</a>, <a href="/business.html">business</a> and <a href="/staff.html">staff</a>.</p>
+      </div>
+      <figure class="figure">
+        <img src="/images/welcome-banner-960.webp" srcset="/images/welcome-banner-1600.webp 1600w, /images/welcome-banner-480.webp 480w, /images/welcome-banner-960.webp 960w" sizes="(min-width: 1024px) 22rem, 100vw" width="960" height="1280" alt="Large yellow Welcome to Sheffield banner hung on the side of a brick building" loading="lazy" decoding="async">
+        <figcaption>Welcome to Sheffield.</figcaption>
+      </figure>
+    </aside>
+  </div>
+</section>
+
+
+<section class="section section--tint" aria-labelledby="transport-title">
+  <div class="container">
+    <h2 id="transport-title">Transport &amp; Travel Guide</h2>
+    <div class="grid grid--3"><article class="card"><h3>By Train</h3><p>Sheffield Central Station is a 12-minute walk from the main entrance, or a 5-minute ride on the Supertram.</p></article><article class="card"><h3>By Supertram</h3><p>Take the Blue or Yellow route to the 'College Square / Arts Quarter' tram stop located directly opposite the campus plaza.</p></article><article class="card"><h3>By Bus</h3><p>Major bus routes 51, 52, 120, and X1 terminate or stop directly outside the Main Entrance on Main Street.</p></article><article class="card"><h3>By Car</h3><p>Easily accessible from the M1 Motorway (Junction 33) via the Sheffield Parkway. Note: On-campus parking is strictly reserved for Blue Badge holders and authorized college visitors. Public parking is available at the adjacent City Gateway Multi-Storey Car Park.</p></article><article class="card"><h3>By Bicycle</h3><p>Located adjacent to National Cycle Route 6. Secure swipe-card indoor bike storage and shower facilities are located on Ground Floor West.</p></article></div>
+  </div>
+</section>
+
+
+<section class="section" aria-labelledby="hours-title">
+  <div class="container">
+    <h2 id="hours-title">Campus Opening Hours &amp; Term Dates</h2>
+    <div class="grid grid--2">
+      <article class="card">
+        <h3>Opening hours</h3>
+        <ul class="detail-list"><li><strong>Main Building Opening Hours:</strong> Monday &ndash; Friday: 07:30 &ndash; 22:00 | Saturday &ndash; Sunday: 08:30 &ndash; 18:00</li><li><strong>Library &amp; Resource Centre Hours:</strong> 24 Hours keycard access 7 days a week during term-time for registered students and staff.</li></ul>
+      </article>
+      <div class="table-wrap">
+        <table>
+          <caption>Term dates 2026/27</caption>
+          <thead><tr><th scope="col">Term</th><th scope="col">Dates</th><th scope="col">Reading week / key period</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Autumn Term 2026/27</th><td><time datetime="2026-09-28">28 September 2026</time> &ndash; <time datetime="2026-12-18">18 December 2026</time></td><td>Reading Week: <time datetime="2026-11-02">02 November</time> &ndash; <time datetime="2026-11-06">06 November 2026</time></td></tr>
+            <tr><th scope="row">Spring Term 2026/27</th><td><time datetime="2027-01-11">11 January 2027</time> &ndash; <time datetime="2027-03-26">26 March 2027</time></td><td>Reading Week: <time datetime="2027-02-15">15 February</time> &ndash; <time datetime="2027-02-19">19 February 2027</time></td></tr>
+            <tr><th scope="row">Summer Term 2026/27</th><td><time datetime="2027-04-19">19 April 2027</time> &ndash; <time datetime="2027-06-25">25 June 2027</time></td><td>Assessment &amp; Degree Showcase Period: <time datetime="2027-05-17">17 May</time> &ndash; <time datetime="2027-06-11">11 June 2027</time></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+@section Scripts {
+  <script src="~/js/contact-form.js" defer></script>
+}

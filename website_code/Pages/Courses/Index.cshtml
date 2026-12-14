@@ -1,0 +1,124 @@
+@page
+@model KasperCollege.Web.Pages.Courses.IndexModel
+@{
+    ViewData["Title"] = "Courses and Departments | Kasper College";
+    ViewData["Nav"] = "Courses";
+    ViewData["Description"] = "Search and filter every Kasper College course by level and subject, including undergraduate, postgraduate and foundation year options in Computing, Design and Networking.";
+}
+
+<section class="page-hero" aria-labelledby="page-title">
+  <img class="page-hero__image focus-mid" src="/images/stripes-portrait-960.webp" srcset="/images/stripes-portrait-1600.webp 1600w, /images/stripes-portrait-480.webp 480w, /images/stripes-portrait-960.webp 960w" sizes="100vw" width="960" height="1280" alt="" loading="lazy" decoding="async">
+  <div class="container page-hero__content">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/">Home</a></li><li aria-current="page">Courses</li></ol></nav>
+    <h1 id="page-title">Courses &amp; Departments</h1>
+    <p>A comprehensive spectrum of undergraduate, postgraduate, and foundation programmes.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="dept-title">
+  <div class="container">
+    <h2 id="dept-title">Academic Departments &amp; Course Pathways</h2>
+    <div class="grid grid--2">
+      <article class="card">
+        <h3>Department of Computing &amp; Digital Technologies</h3>
+        <p>The Department of Computing offers a comprehensive spectrum of undergraduate, postgraduate, and foundation programmes designed to suit applicants with diverse educational backgrounds. Whether you aim to build scalable distributed architectures, secure critical infrastructure against cyber threats, or engineer engaging game engines, our courses combine deep theoretical rigor with industry-standard tooling.</p>
+        <ul class="detail-list"><li><strong>Core Computing Disciplines:</strong> Computer Science, Software Engineering, Cyber Security with Forensics, Computer Networks, and Computer Science for Games.</li><li><strong>Postgraduate Programmes:</strong> MSc Computing (conversion pathway for non-computing graduates), MSc Cyber Security, and MPhil Computing and Informatics.</li><li><strong>Foundation Years:</strong> Dedicated 4-year programmes providing foundational maths, programming, and web technology principles for students looking to build their entry qualifications.</li></ul>
+      </article>
+      <article class="card">
+        <h3>Department of Art, Design &amp; Media</h3>
+        <p>The Department of Art, Design &amp; Media forms an internationally connected creative community housed under one roof. We encourage interdisciplinary exploration, speculative design, and innovative craftsmanship. Our art and design courses don't just train you in software; they foster alternative ways of thinking, making, communicating, and challenging contemporary culture.</p>
+        <ul class="detail-list"><li><strong>Core Design Disciplines:</strong> Graphic Design, Interior Architecture and Design, Game Design and Development, Digital Media Production, Product Design (BA &amp; BSc routes), and Jewellery, Materials &amp; Design.</li><li><strong>Studio Culture:</strong> Students enjoy personal studio spaces, collaborative critique areas, and daily access to specialized digital fabrication and traditional making workshops.</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="section section--tint" id="course-list" aria-labelledby="list-title">
+  <div class="container">
+    <h2 id="list-title">Course List</h2>
+    <form class="filter-bar" method="get" action="/Courses" role="search" aria-label="Filter courses">
+      <fieldset>
+        <legend>Find a course</legend>
+        <div class="field">
+          <label for="course-search">Search by title, subject or UCAS code</label>
+          <input type="search" id="course-search" name="Q" value="@Model.Q" placeholder="e.g. cyber, games, G504" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="course-level">Level</label>
+          <select id="course-level" name="Level">
+            <option value="all" selected="@(Model.Level == "all")">All levels</option>
+            <option value="Undergraduate" selected="@(Model.Level == "Undergraduate")">Undergraduate</option>
+            <option value="Postgraduate" selected="@(Model.Level == "Postgraduate")">Postgraduate</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="course-subject">Subject</label>
+          <select id="course-subject" name="Subject">
+            <option value="all" selected="@(Model.Subject == "all")">All subjects</option>
+            <option value="Computing" selected="@(Model.Subject == "Computing")">Computing</option>
+            <option value="Art and design" selected="@(Model.Subject == "Art and design")">Art and design</option>
+          </select>
+        </div>
+        <div class="check">
+          <input type="checkbox" id="course-recruiting" name="RecruitingOnly" value="true" checked="@Model.RecruitingOnly">
+          <label for="course-recruiting">Only show courses that are still recruiting</label>
+        </div>
+        <div>
+          <button class="btn btn--cta" type="submit">Apply filters</button>
+          <a class="btn btn--outline" href="/Courses">Reset filters</a>
+        </div>
+      </fieldset>
+    </form>
+
+    <p class="filter-status" role="status">Showing @Model.Results.Count of @Model.Total courses</p>
+
+    <ul class="course-list">
+      @foreach (var c in Model.Results)
+      {
+        <li class="course">
+          <article class="card">
+            <ul class="badge-row">
+              <li class="badge">@c.Level</li>
+              <li class="badge">@c.Subject</li>
+              @if (c.HasFoundationYear)
+              {
+                <li class="badge badge--gold">Foundation year</li>
+              }
+              @if (c.NoLongerRecruiting)
+              {
+                <li class="badge badge--coral">No longer recruiting</li>
+              }
+              else
+              {
+                <li class="badge badge--green">Recruiting</li>
+              }
+            </ul>
+            <h3>@c.Title</h3>
+            <p>@c.Summary</p>
+            <dl class="course__facts">
+              <dt>Award</dt><dd>@c.AwardName</dd>
+              @if (!string.IsNullOrEmpty(c.UcasCode))
+              {
+                <dt>UCAS code</dt><dd>@c.UcasCode</dd>
+              }
+              @if (!string.IsNullOrEmpty(c.UcasPoints))
+              {
+                <dt>UCAS points</dt><dd>@c.UcasPoints</dd>
+              }
+              <dt>Year of entry</dt><dd>@c.YearOfEntry</dd>
+              <dt>Attendance</dt><dd>@c.ModeOfAttendance</dd>
+              <dt>Study length</dt><dd>@c.StudyLength</dd>
+            </dl>
+            <p><a asp-page="/Courses/Details" asp-route-id="@c.Id">Course details<span class="visually-hidden"> for @c.Title, @c.AwardName, @c.ModeOfAttendance, @c.StudyLength</span></a></p>
+          </article>
+        </li>
+      }
+    </ul>
+
+    @if (Model.Results.Count == 0)
+    {
+      <p class="empty-state">No courses match your filters. Try clearing the search box or choosing &ldquo;All&rdquo;.</p>
+    }
+  </div>
+</section>

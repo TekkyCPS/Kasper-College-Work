@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff Portal and Faculty Information | Kasper College</title>
+  <meta name="description" content="Staff news, academic registry, HR, IT services, room bookings, health and safety guidance and the staff directory for Kasper College.">
+  <meta name="theme-color" content="#03001b">
+  <link rel="icon" type="image/png" href="images/kasper-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><img src="images/kasper-logo.png" width="120" height="156" alt="Kasper College, home"></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-list">
+        <span class="menu-toggle__bars" aria-hidden="true"></span>
+        <span class="menu-toggle__label">Menu</span>
+      </button>
+      <nav class="main-nav" aria-label="Main">
+        <ul class="nav-list" id="nav-list"><li><a href="about.html">About</a></li><li><a href="campus.html">Campus</a></li><li><a href="courses.html">Courses</a></li><li><a href="student-life.html">Student Life</a></li><li><a href="library.html">Library</a></li><li><a href="business.html">Business</a></li><li><a href="staff.html" aria-current="page">Staff</a></li><li><a href="contact.html">Contact</a></li></ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="page-hero" aria-labelledby="page-title">
+  <img class="page-hero__image focus-low" src="images/facade-pattern-960.webp" srcset="images/facade-pattern-480.webp 480w, images/facade-pattern-960.webp 960w" sizes="100vw" width="960" height="1280" alt="" loading="lazy" decoding="async">
+  <div class="container page-hero__content">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Staff</li></ol></nav>
+    <h1 id="page-title">Kasper College Staff Portal &amp; Faculty Information</h1>
+    <p>Official Guidance, Academic Administration, IT Services, HR Policies, and Campus Facilities for Staff</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="news-title">
+  <div class="container">
+    <h2 id="news-title">News &amp; College Announcements</h2>
+    <div class="grid grid--3">
+      <article class="card"><h3>Software Engineering Student of the Year Awards</h3><p>Kasper College recently hosted the annual National Software Engineering Student of the Year Awards in the Main Lecture Theatre. Shortlisted candidates from 24 institutions nationwide attended the one-day symposium and showcase.</p></article>
+      <article class="card"><h3>&pound;1.2M High-Performance Computing Grant</h3><p>The Department of Computing &amp; Digital Technologies has been awarded &pound;1.2 million from the Engineering and Physical Sciences Research Council (EPSRC) to install a cutting-edge GPU cluster dedicated to AI ethics and edge-computing research.</p></article>
+      <article class="card"><h3>National Teaching Fellowships</h3><p>Congratulations to Dr. Sarah Jenkins (Senior Lecturer in Cyber Security) and Prof. David Chen (Reader in Interactive Media) on being awarded National Teaching Fellowships for pedagogical innovation.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="registry-title">
+  <div class="container prose">
+    <h2 id="registry-title">Academic Registry &amp; Quality Assurance</h2>
+    <p>The Academic Registry oversees academic regulations, assessment standards, student records, module evaluation, and course validation.</p>
+    <ul class="detail-list"><li><strong>Assessment &amp; Moderation:</strong> All summative assessment briefs must undergo internal peer moderation 4 weeks prior to release. Sample scripts (10% or minimum 6 scripts) must be submitted for external examiner scrutiny.</li><li><strong>Grade Submission Deadlines:</strong> Autumn semester module results must be finalized on the Student Records System (SRS) by 17:00 on Friday, <time datetime="2027-01-22">22 January 2027</time>.</li><li><strong>Extenuating Circumstances &amp; Academic Appeals:</strong> Faculty panels review claims weekly. Staff should direct distressed students to the Student Support Desk for initial evidence validation.</li></ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="hr-title">
+  <div class="container prose">
+    <h2 id="hr-title">Human Resources, Payroll &amp; Staff Wellbeing</h2>
+    <ul class="detail-list"><li><strong>HR Service Portal:</strong> Staff can access monthly payslips, P60s, annual leave booking (35 days plus bank holidays), and sickness reporting via the internal PeopleHR portal.</li><li><strong>Employee Assistance Programme (EAP):</strong> Free 24/7 confidential counseling, financial advice, and mental health support available to all permanent and fixed-term staff via HealthAssured (Freephone: <a href="tel:08000305182">0800 030 5182</a>).</li><li><strong>Staff Development Fund:</strong> Full-time faculty are eligible for up to &pound;1,500 annually toward conference attendance, professional certifications (e.g., AWS, Cisco, Adobe), and academic journal publication fees.</li><li><strong>Cycle-to-Work &amp; EV Salary Sacrifice:</strong> Tax-free bicycle purchases and electric vehicle leasing schemes available through the HR Benefits hub.</li></ul>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="it-title">
+  <div class="container prose">
+    <h2 id="it-title">IT Services &amp; Classroom Technology Support</h2>
+    <ul class="detail-list"><li><strong>Single Sign-On (SSO) &amp; MFA:</strong> All staff accounts require Microsoft Authenticator multi-factor authentication for logging into campus systems and remote VPN access.</li><li><strong>Moodle VLE &amp; Panopto Lecture Capture:</strong> All lecture theatres and seminar rooms feature automated recording. Course materials and reading lists must be populated 2 weeks before teaching commences.</li><li><strong>Classroom AV Hotline:</strong> Immediate in-class technical assistance is available by dialing extension 2222 from any lectern telephone.</li><li><strong>Software Licenses:</strong> Staff may request specialized software installations for teaching labs by submitting an IT Helpdesk ticket at least 15 working days prior to term start.</li></ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="rooms-title">
+  <div class="container prose">
+    <h2 id="rooms-title">Room, Laboratory &amp; Event Bookings</h2>
+    <ul class="detail-list"><li><strong>Timetabled Teaching Rooms:</strong> Managed centrally by the Academic Timetabling Team. Ad-hoc bookings for extra tutorials or student workshops can be made via the Resource Scheduler system.</li><li><strong>Specialist Computing Labs:</strong> SOC labs, VR suites, and maker workshops require certified technician supervision when booked outside standard timetable hours.</li><li><strong>Conference &amp; Meeting Rooms:</strong> The Boardroom (Room 302) and Executive Suite (Room 305) can be reserved via Outlook calendar invites.</li></ul>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="hs-title">
+  <div class="container prose">
+    <h2 id="hs-title">Health, Safety, First Aid &amp; Emergency Evacuation</h2>
+    <ul class="detail-list"><li><strong>Emergency Numbers:</strong> Campus Security &amp; First Aid Emergency: dial 3333 (Internal) or <a href="tel:+4413212340333">(01321) 2340 333</a>.</li><li><strong>Fire Alarm Testing:</strong> Conducted every Tuesday at 08:45. In the event of a continuous alarm, evacuate immediately via the nearest fire exit to Assembly Point A (Main Campus Plaza) or Point B (West Car Park).</li><li><strong>Display Screen Equipment (DSE):</strong> All staff must complete an annual DSE self-assessment to ensure ergonomic workstation setup.</li></ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="catering-title">
+  <div class="container prose">
+    <h2 id="catering-title">Catering &amp; Hospitality Bookings</h2>
+    <p>Contact Catering Services (<a href="mailto:catering@kaspercollege.ac.uk">catering@kaspercollege.ac.uk</a>) for internal hospitality, working lunches, guest speaker refreshments, and departmental celebrations. Minimum 48 hours notice required.</p>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="dir-title">
+  <div class="container">
+    <h2 id="dir-title">Staff Directory &amp; Key Contacts</h2>
+    <p class="prose">See the full <a href="/StaffDirectory">staff directory</a>, loaded from the college database.</p>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <section aria-labelledby="foot-about">
+          <h2 id="foot-about">Kasper College</h2>
+          <p>Computing &bull; Design &bull; Networking<br>Where Innovation Meets Craftsmanship</p>
+          <address>Kasper College, Main Street,<br>Sheffield, SC4 2BB,<br>United Kingdom</address>
+        </section>
+        <nav aria-labelledby="foot-explore">
+          <h2 id="foot-explore">Explore</h2>
+          <ul class="footer-list"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="campus.html">Campus</a></li><li><a href="courses.html">Courses</a></li><li><a href="student-life.html">Student Life</a></li><li><a href="library.html">Library</a></li><li><a href="business.html">Business</a></li><li><a href="staff.html">Staff</a></li><li><a href="contact.html">Contact</a></li></ul>
+        </nav>
+        <section aria-labelledby="foot-contact">
+          <h2 id="foot-contact">Contact</h2>
+          <ul class="footer-list">
+            <li>Switchboard: <a href="tel:+4413212340235">(01321) 2340 235</a></li>
+            <li>Admissions: <a href="tel:+4413212340240">(01321) 2340 240</a></li>
+            <li><a href="mailto:info@kaspercollege.ac.uk">info@kaspercollege.ac.uk</a></li>
+            <li><a href="mailto:admissions@kaspercollege.ac.uk">admissions@kaspercollege.ac.uk</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="foot-hours">
+          <h2 id="foot-hours">Main building hours</h2>
+          <p>Monday &ndash; Friday: 07:30 &ndash; 22:00<br>Saturday &ndash; Sunday: 08:30 &ndash; 18:00</p>
+        </section>
+      </div>
+      <p class="footer-base">&copy; 2026 Kasper College. A fictional college website built for a Level 4 Web Development coursework project.</p>
+    </div>
+  </footer>
+  <script src="js/menu.js" defer></script>
+</body>
+</html>
